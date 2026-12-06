@@ -8,7 +8,7 @@ A React Native demonstration app for exploring common mobile authentication flow
 
 - Email or phone identifier validation
 - OTP entry and resend countdown UI
-- Local mock OTP generation and verification
+- Local mock OTP verification using the documented test code
 - Google Sign-In integration using `@react-native-google-signin/google-signin`
 - Authentication state managed through React Context
 - Session restoration and logout flow
@@ -100,7 +100,7 @@ npm test
 ## Authentication flow
 
 1. The user enters an email address or phone number.
-2. The demo mock service generates an OTP and stores it in memory.
+2. The demo mock service stores a fixed test OTP (`123456`) in memory.
 3. The OTP screen accepts a six-digit code and provides a resend countdown.
 4. Successful mock verification returns a sample user and mock token.
 5. The Auth Context stores the demo session and the navigator displays the Home screen.
@@ -112,7 +112,7 @@ Google Sign-In is a separate sign-in path and requires valid platform configurat
 
 This repository demonstrates client-side UI and integration patterns. Before using any part of it in a real application:
 
-- Replace `mockApi.ts` with a secure backend OTP service. OTP generation, expiry, attempt limits and verification must be enforced on the server.
+- The demo OTP is fixed at `123456` and is not secure. Replace `mockApi.ts` with a secure backend OTP service. OTP generation, expiry, attempt limits and verification must be enforced on the server.
 - Do not treat the sample token or local AsyncStorage session as production authentication. Use a secure server-issued session and platform secure storage such as Keychain / Android Keystore-backed storage for sensitive credentials.
 - Remove any logging of access tokens, ID tokens, OTP values or personal information.
 - Configure Google Sign-In with the correct Android and iOS application identifiers, signing fingerprints and OAuth client configuration. OAuth client IDs are identifiers, not substitutes for server-side token validation.
@@ -127,3 +127,7 @@ Built as a React Native practice / demonstration project by **Prashant Padhariya
 - GitHub: https://github.com/pp1137
 - LinkedIn: https://linkedin.com/in/prashant-p-a84100106
 
+
+## Try the mock OTP flow
+
+For this local demonstration only, enter any valid email address or phone number and use **123456** on the OTP screen. The code is fixed, stored in memory, and must never be used as a real authentication mechanism.
