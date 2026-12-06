@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1728">
+  <meta name="description" content="Prashant Padhariya — Senior React Native and Full Stack Mobile Developer. 7+ years building Android, iOS, React Native, VoIP, SIP and WebRTC applications.">
+  <title>Prashant Padhariya | Senior React Native Developer</title>
+  <style>
+    :root {
+      --ink: #152238;
+      --muted: #64748b;
+      --navy: #0c1728;
+      --navy-2: #142942;
+      --teal: #28c6b2;
+      --blue: #6ca6ff;
+      --paper: #f4f7fb;
+      --white: #ffffff;
+      --line: #e4eaf2;
+      --card-shadow: 0 18px 50px rgba(20, 41, 66, .08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(12, 23, 40, .92); border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav { min-height: 70px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { color:#fff; font-weight:800; letter-spacing:.02em; text-decoration:none; white-space:nowrap; }
+    .brand span { color:var(--teal); }
+    .navlinks { display:flex; align-items:center; gap:22px; }
+    .navlinks a { color:#d2dceb; font-size:13px; text-decoration:none; }
+    .navlinks a:hover { color:var(--teal); }
+    .nav-cta { padding:9px 15px; border:1px solid rgba(40,198,178,.5); border-radius:999px; color:#fff !important; }
+    .hero {
+      color:#fff; overflow:hidden; position:relative;
+      background: radial-gradient(circle at 84% 16%, rgba(40,198,178,.22), transparent 28%),
+                  radial-gradient(circle at 8% 92%, rgba(108,166,255,.20), transparent 30%),
+                  linear-gradient(125deg, var(--navy), var(--navy-2));
+      padding:88px 0 82px;
+    }
+    .hero:after { content:""; position:absolute; width:430px; height:430px; border:1px solid rgba(255,255,255,.08); border-radius:50%; right:-160px; bottom:-280px; box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 84px rgba(255,255,255,.02); }
+    .hero-grid { display:grid; grid-template-columns:1.4fr .6fr; gap:64px; align-items:center; position:relative; z-index:1; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:#a8eee5; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 5px rgba(40,198,178,.13); }
+    h1 { font-size:clamp(42px, 6vw, 68px); line-height:1.05; letter-spacing:-.045em; margin:22px 0 16px; }
+    .hero h1 span { color:var(--teal); }
+    .hero-lead { max-width:700px; color:#d4deeb; font-size:18px; line-height:1.75; margin:0; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 18px; border-radius:999px; text-decoration:none; font-size:14px; font-weight:800; transition:transform .2s, background .2s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:var(--teal); color:#052c2a; }
+    .btn-ghost { color:#fff; border:1px solid rgba(255,255,255,.25); }
+    .hero-side { justify-self:end; width:min(100%, 270px); }
+    .monogram { width:142px; height:142px; margin:0 auto 20px; border-radius:34px; display:grid; place-items:center; font-size:46px; font-weight:900; letter-spacing:-.06em; color:#dffffa; background:linear-gradient(145deg, rgba(40,198,178,.25), rgba(108,166,255,.17)); border:1px solid rgba(255,255,255,.2); box-shadow:0 20px 60px rgba(0,0,0,.22); transform:rotate(-5deg); }
+    .quick-facts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .fact { padding:13px 12px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:15px; text-align:center; }
+    .fact strong { display:block; color:#fff; font-size:19px; }
+    .fact span { color:#b7c6d8; font-size:11px; }
+    .section { padding:78px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:30px; }
+    .kicker { color:#0b9687; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.16em; }
+    h2 { font-size:clamp(28px, 3.5vw, 38px); line-height:1.15; letter-spacing:-.035em; margin:8px 0 0; }
+    .section-intro { color:var(--muted); max-width:560px; margin:0; font-size:14px; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:22px; }
+    .panel, .project, .skill-card, .timeline-card { background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--card-shadow); }
+    .panel { padding:28px; }
+    .panel p { color:#526176; margin:0 0 14px; }
+    .highlight-list { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+    .highlight-list li { display:flex; gap:12px; color:#46566c; font-size:14px; }
+    .check { color:#0b9687; font-weight:900; }
+    .skill-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .skill-card { padding:22px; box-shadow:none; }
+    .skill-card h3 { margin:0 0 12px; font-size:15px; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .tag { display:inline-block; border-radius:999px; padding:6px 10px; background:#eef4fa; color:#40536c; font-size:11px; font-weight:700; }
+    .projects { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .project { padding:24px; box-shadow:none; position:relative; overflow:hidden; }
+    .project:before { content:""; position:absolute; top:0; left:0; width:4px; height:100%; background:linear-gradient(var(--teal),var(--blue)); }
+    .project-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .project-index { color:#0b9687; font-size:11px; font-weight:900; letter-spacing:.1em; }
+    .project h3 { margin:5px 0 8px; font-size:18px; letter-spacing:-.02em; }
+    .project p { margin:0 0 15px; color:var(--muted); font-size:13px; }
+    .project .tags { margin-top:15px; }
+    .note { margin-top:18px; padding:15px 18px; border-radius:14px; background:#eaf5f4; color:#41645f; font-size:12px; }
+    .timeline { display:grid; gap:14px; }
+    .timeline-card { padding:24px 26px; box-shadow:none; display:grid; grid-template-columns:190px 1fr; gap:26px; }
+    .date { color:#0b9687; font-size:12px; font-weight:900; }
+    .timeline-card h3 { margin:0; font-size:17px; }
+    .timeline-card .company { color:var(--muted); font-size:13px; margin:3px 0 10px; }
+    .timeline-card ul { margin:0; padding-left:18px; color:#59677b; font-size:13px; }
+    .education-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .edu { padding:22px; background:#fff; border:1px solid var(--line); border-radius:18px; }
+    .edu h3 { margin:0 0 5px; font-size:16px; }
+    .edu p { color:var(--muted); font-size:13px; margin:0; }
+    .awards { margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }
+    .award { padding:9px 13px; border-radius:999px; background:#fff; border:1px solid var(--line); color:#526176; font-size:12px; font-weight:700; }
+    .contact {
+      color:#fff; background:linear-gradient(120deg,#0c1728,#173653); border-radius:28px;
+      padding:42px; display:flex; align-items:center; justify-content:space-between; gap:28px;
+      box-shadow:0 24px 60px rgba(12,23,40,.18);
+    }
+    .contact h2 { margin:8px 0 10px; }
+    .contact p { color:#c4d1df; margin:0; max-width:560px; font-size:14px; }
+    footer { padding:28px 0 42px; color:#8290a2; font-size:12px; text-align:center; }
+    .muted-link { text-decoration:none; border-bottom:1px solid rgba(40,198,178,.5); }
+    @media (max-width:850px) {
+      .hero-grid { grid-template-columns:1fr; gap:36px; }
+      .hero-side { justify-self:start; width:100%; display:flex; gap:20px; align-items:center; }
+      .monogram { width:110px; height:110px; margin:0; flex:0 0 110px; font-size:36px; }
+      .skill-grid { grid-template-columns:repeat(2,1fr); }
+      .section-head { display:block; }
+      .section-intro { margin-top:12px; }
+    }
+    @media (max-width:620px) {
+      .wrap { width:min(100% - 28px, 1120px); }
+      .nav { min-height:60px; }
+      .navlinks { gap:12px; }
+      .navlinks a:not(.nav-cta) { display:none; }
+      .hero { padding:62px 0 56px; }
+      .hero-lead { font-size:16px; }
+      .section { padding:56px 0; }
+      .about-grid, .projects, .skill-grid, .education-grid { grid-template-columns:1fr; }
+      .timeline-card { grid-template-columns:1fr; gap:8px; }
+      .contact { padding:28px; display:block; }
+      .contact .btn { margin-top:22px; }
+    }
+    @media print {
+      .topbar, .hero-actions, .contact .btn { display:none !important; }
+      .hero { padding:30px 0; print-color-adjust:exact; }
+      .section { padding:28px 0; }
+      body { background:#fff; }
+      .panel, .project, .timeline-card, .edu { box-shadow:none; break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#home">PP<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Senior Mobile Engineering</div>
+          <h1>Prashant<br><span>Padhariya</span></h1>
+          <p class="hero-lead">Senior React Native Developer &amp; Full Stack Mobile Developer with 7+ years of experience building Android, iOS and web applications — from product features and native integrations to real-time communications and app releases.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:prashantpadhariya124@gmail.com">✉ Contact me</a>
+            <a class="btn btn-ghost" href="https://linkedin.com/in/prashant-p-a84100106" target="_blank" rel="noreferrer">↗ LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/pp1137" target="_blank" rel="noreferrer">⌘ GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-side" aria-label="Professional highlights">
+          <div class="monogram" aria-hidden="true">PP</div>
+          <div class="quick-facts">
+            <div class="fact"><strong>7+ yrs</strong><span>Experience</span></div>
+            <div class="fact"><strong>iOS + Android</strong><span>Mobile platforms</span></div>
+            <div class="fact"><strong>VoIP / RTC</strong><span>Specialization</span></div>
+            <div class="fact"><strong>Ahmedabad</strong><span>India · Remote open</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">01 / Profile</div><h2>Building mobile products<br>from idea to release.</h2></div>
+          <p class="section-intro">A hands-on mobile developer with experience across cross-platform apps, native Android, real-time communication, backend integrations, testing and delivery.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <p>I build and maintain mobile and web applications using React Native, React.js, TypeScript, JavaScript and native Android technologies (Kotlin/Java). My work spans requirements and proof-of-concepts, architecture, implementation, integration, debugging, performance optimization, CI/CD and store releases.</p>
+            <p>A key area of my experience is real-time communication: VoIP, SIP and WebRTC calling, multi-party video conferencing, push notifications and custom call experiences. I have also worked on VPN, commerce, healthcare and business utility applications.</p>
+            <p>I value practical architecture, reliable releases, clear communication and maintainable code.</p>
+          </article>
+          <aside class="panel">
+            <ul class="highlight-list">
+              <li><span class="check">✓</span><span>End-to-end mobile application delivery</span></li>
+              <li><span class="check">✓</span><span>Google Play and Apple App Store release experience</span></li>
+              <li><span class="check">✓</span><span>Native modules and platform-specific debugging</span></li>
+              <li><span class="check">✓</span><span>Performance optimization and production troubleshooting</span></li>
+              <li><span class="check">✓</span><span>Requirement gathering, POCs, estimation and client communication</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" style="background:#edf2f8">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">02 / Toolkit</div><h2>Technical skills</h2></div>
+          <p class="section-intro">The technologies and tools reflected in my professional experience.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card"><h3>Mobile &amp; Web</h3><div class="tags"><span class="tag">React Native</span><span class="tag">React.js</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Native Modules</span></div></article>
+          <article class="skill-card"><h3>Languages</h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Kotlin</span><span class="tag">Java</span></div></article>
+          <article class="skill-card"><h3>State &amp; Navigation</h3><div class="tags"><span class="tag">Redux</span><span class="tag">React Hooks</span><span class="tag">React Navigation</span></div></article>
+          <article class="skill-card"><h3>Real-Time Communication</h3><div class="tags"><span class="tag">WebRTC</span><span class="tag">VoIP</span><span class="tag">SIP.js</span><span class="tag">Ant Media</span><span class="tag">FCM</span></div></article>
+          <article class="skill-card"><h3>APIs &amp; Integrations</h3><div class="tags"><span class="tag">REST APIs</span><span class="tag">JSON</span><span class="tag">Firebase</span><span class="tag">Spring Boot</span><span class="tag">WireGuard</span><span class="tag">Payments</span></div></article>
+          <article class="skill-card"><h3>Testing &amp; Delivery</h3><div class="tags"><span class="tag">Jest</span><span class="tag">Detox</span><span class="tag">Appium</span><span class="tag">GitLab CI/CD</span><span class="tag">GitHub Actions</span><span class="tag">Fastlane</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">03 / Selected work</div><h2>Project experience</h2></div>
+          <p class="section-intro">Selected applications and product areas from my CV. Project summaries describe professional experience; private client code is not published.</p>
+        </div>
+        <div class="projects">
+          <article class="project"><div class="project-top"><div><div class="project-index">PROJECT 01</div><h3>Fonimo UC — VoIP Calling</h3></div><span class="tag">Telecom</span></div><p>Outbound calling, conference, transfer, hold, mute, call recording, FCM notifications and a custom call interface.</p><div class="tags"><span class="tag">React Native</span><span class="tag">TypeScript</span><span class="tag">SIP.js</span></div></article>
+          <article class="project"><div class="project-top"><div><div class="project-index">PROJECT 02</div><h3>Conexo WOP — Unified Communications</h3></div><span class="tag">Telecom</span></div><p>Web, Android and iOS experience with chat, group chat, audio/video calling and a drag-and-drop calling interface.</p><div class="tags"><span class="tag">React Native</span><span class="tag">Redux</span><span class="tag">SIP.js</span></div></article>
+          <article class="project"><div class="project-top"><div><div class="project-index">PROJECT 03</div><h3>Wazo Mobile — Enterprise UC</h3></div><span class="tag">Enterprise</span></div><p>Enterprise audio/video, multiple simultaneous calls, chat and global server support.</p><div class="tags"><span class="tag">React Native</span><span class="tag">TypeScript</span></div></article>
+          <article class="project"><div class="project-top"><div><div class="project-index">PROJECT 04</div><h3>Video Conferencing App</h3></div><span class="tag">Real-time</span></div><p>Multi-party video conferencing with a Google Meet-style experience.</p><div class="tags"><span class="tag">React Native</span><span class="tag">WebRTC</span><span class="tag">Ant Media</span></div></article>
+          <article class="project"><div class="project-top"><div><div class="project-index">PROJECT 05</div><h3>Ankabut Customer &amp; Agent Apps</h3></div><span class="tag">Call center</span></div><p>Customer and agent apps with audio/video calling, fingerprint authentication, digital signatures and an admin approval panel.</p><div class="tags"><span class="tag">React Native</span><span class="tag">React.js</span><span class="tag">REST APIs</span><span class="tag">WebRTC</span></div></article>
+          <article class="project"><div class="project-top"><div><div class="project-index">PROJECT 06</div><h3>QVPN — VPN &amp; Web Portal</h3></div><span class="tag">Security</span></div><p>WireGuard VPN Android app, React web portal and Telegram Mini App, with Spring Boot microservices backend.</p><div class="tags"><span class="tag">Kotlin</span><span class="tag">React.js</span><span class="tag">WireGuard</span></div></article>
+          <article class="project"><div class="project-top"><div><div class="project-index">PROJECT 07</div><h3>Food Ordering App</h3></div><span class="tag">Commerce</span></div><p>Menu browsing, ordering, payments, real-time order management and in-app subscriptions for ad-free plans.</p><div class="tags"><span class="tag">React Native</span><span class="tag">JavaScript</span><span class="tag">Payments</span></div></article>
+          <article class="project"><div class="project-top"><div><div class="project-index">PROJECT 08</div><h3>Doctor Appointment App</h3></div><span class="tag">Healthcare</span></div><p>Separate doctor and patient apps for scheduling, approvals, notifications, in-app purchases and payments.</p><div class="tags"><span class="tag">React Native</span><span class="tag">JavaScript</span></div></article>
+          <article class="project"><div class="project-top"><div><div class="project-index">PROJECT 09</div><h3>ELECTRA Ventilator Monitor</h3></div><span class="tag">Native Android</span></div><p>USB-connected ventilator monitoring for oxygen level and heart rate; fixed memory leaks and improved performance.</p><div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">USB</span></div></article>
+        </div>
+        <div class="note"><strong>Confidentiality:</strong> Some projects were delivered for employers or clients. This page summarizes my role and experience only; proprietary source code, client data, private documentation and non-public assets are not shared.</div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" style="background:#edf2f8">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">04 / Career</div><h2>Professional experience</h2></div>
+          <p class="section-intro">Mobile engineering, product delivery and client collaboration across telecom and full-stack application projects.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card">
+            <div class="date">DEC 2025 — SEP 2026</div>
+            <div><h3>Senior React Native Developer (Full Stack)</h3><div class="company">Block Stack Pvt. Ltd.</div><ul><li>Developed and maintained cross-platform mobile and web applications using React Native and React.js with TypeScript.</li><li>Owned features end to end, from requirement gathering and estimation through development, testing and release.</li></ul></div>
+          </article>
+          <article class="timeline-card">
+            <div class="date">MAY 2019 — DEC 2025</div>
+            <div><h3>Senior Software Engineer</h3><div class="company">Inextrix Technology Pvt. Ltd.</div><ul><li>Led React Native (TypeScript) development for VoIP and unified-communications apps, including Fonimo UC, Conexo and Wazo.</li><li>Built SIP.js / WebRTC calling features including conference, transfer, hold, mute and call recording, plus FCM notifications and custom call screens.</li><li>Delivered multi-party video conferencing using Ant Media WebRTC.</li><li>Built customer and agent applications with React Native, React.js and a Java Spring Boot REST backend.</li><li>Led requirement gathering, POCs, estimation and client communication.</li></ul></div>
+          </article>
+          <article class="timeline-card">
+            <div class="date">NOV 2018 — APR 2019</div>
+            <div><h3>Intern</h3><div class="company">Maxgen Technology Pvt. Ltd.</div><p style="margin:0;color:#64748b;font-size:13px">Early-career software development experience.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">05 / Education</div><h2>Education & recognition</h2></div>
+        </div>
+        <div class="education-grid">
+          <article class="edu"><h3>Bachelor of Engineering — Computer Science</h3><p>Minor: Mathematics · Government Engineering College, Modasa<br>2015–2018 · CGPA 7.0</p></article>
+          <article class="edu"><h3>Diploma — Computer Engineering</h3><p>Government Polytechnic, Gandhinagar<br>2012–2015 · CGPA 8.5</p></article>
+        </div>
+        <div class="awards">
+          <span class="award">Tech Innovator Award — Mobile app innovation</span>
+          <span class="award">Long-Term Association Award</span>
+          <span class="award">Udemy — React Native Development</span>
+          <span class="award">Udemy — Flutter Development</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div><div class="kicker">06 / Contact</div><h2>Let’s build something meaningful.</h2><p>Interested in Senior React Native, Mobile Application or Full Stack Mobile opportunities. Based in Ahmedabad, India and open to remote opportunities.</p></div>
+          <a class="btn btn-primary" href="mailto:prashantpadhariya124@gmail.com">Email Prashant ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Prashant Padhariya · <a class="muted-link" href="https://github.com/pp1137">GitHub</a> · <a class="muted-link" href="https://linkedin.com/in/prashant-p-a84100106">LinkedIn</a></div></footer>
+</body>
+</html>
