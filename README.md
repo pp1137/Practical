@@ -1,97 +1,129 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native Authentication Demo
 
-# Getting Started
+A React Native demonstration app for exploring common mobile authentication flows across Android and iOS. The current implementation includes email/phone OTP screens, Google Sign-In integration, authenticated navigation, and a simple local mock authentication service.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+> **Project status:** Demonstration / learning project. The OTP service is mocked in the app; this is not a production authentication backend.
 
-## Step 1: Start Metro
+## Features demonstrated
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- Email or phone identifier validation
+- OTP entry and resend countdown UI
+- Local mock OTP generation and verification
+- Google Sign-In integration using `@react-native-google-signin/google-signin`
+- Authentication state managed through React Context
+- Session restoration and logout flow
+- React Navigation stack switching based on authentication state
+- Android SMS Retriever integration
+- AsyncStorage persistence for this demo
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Tech stack
 
-```sh
-# Using npm
+- React Native 0.82.1
+- React 19.1.1
+- TypeScript
+- React Navigation 7
+- React Context API and React Hooks
+- AsyncStorage
+- Google Sign-In for React Native
+- react-native-otp-entry
+- react-native-sms-retriever
+- Jest
+
+## Project structure
+
+```text
+src/
+├── api/
+│   └── mockApi.ts
+├── context/
+│   └── AuthContext.tsx
+├── navigation/
+│   └── AppNavigator.tsx
+└── screens/
+    ├── GoogleOAuthScreen.tsx
+    ├── HomeScreen.tsx
+    ├── LoginScreen.tsx
+    └── OtpScreen.tsx
+```
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20 or later
+- React Native development environment configured for Android and/or iOS
+- Android Studio / Android SDK for Android builds
+- Xcode and CocoaPods for iOS builds (macOS required)
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+For iOS, install CocoaPods dependencies:
+
+```bash
+cd ios
+pod install
+cd ..
+```
+
+### Run Metro
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+### Run Android
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+In a separate terminal:
 
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+### Run iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+In a separate terminal on macOS:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Run tests
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+npm test
+```
 
-## Step 3: Modify your app
+## Authentication flow
 
-Now that you have successfully run the app, let's make changes!
+1. The user enters an email address or phone number.
+2. The demo mock service generates an OTP and stores it in memory.
+3. The OTP screen accepts a six-digit code and provides a resend countdown.
+4. Successful mock verification returns a sample user and mock token.
+5. The Auth Context stores the demo session and the navigator displays the Home screen.
+6. Logout clears the local demo session.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Google Sign-In is a separate sign-in path and requires valid platform configuration in the Google/Firebase console and native project files.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Important limitations and production considerations
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+This repository demonstrates client-side UI and integration patterns. Before using any part of it in a real application:
 
-## Congratulations! :tada:
+- Replace `mockApi.ts` with a secure backend OTP service. OTP generation, expiry, attempt limits and verification must be enforced on the server.
+- Do not treat the sample token or local AsyncStorage session as production authentication. Use a secure server-issued session and platform secure storage such as Keychain / Android Keystore-backed storage for sensitive credentials.
+- Remove any logging of access tokens, ID tokens, OTP values or personal information.
+- Configure Google Sign-In with the correct Android and iOS application identifiers, signing fingerprints and OAuth client configuration. OAuth client IDs are identifiers, not substitutes for server-side token validation.
+- Review SMS permissions and Google Play policy requirements; prefer the SMS Retriever / consent flow appropriate to the use case.
+- Add automated tests for validation, OTP expiry, rate limiting, navigation and authentication failure states.
+- Never commit service-account keys, private certificates, signing keys, production tokens or environment secrets.
 
-You've successfully run and modified your React Native App. :partying_face:
+## About the author
 
-### Now what?
+Built as a React Native practice / demonstration project by **Prashant Padhariya**, a mobile developer with 7+ years of professional experience in React Native, Android, iOS, TypeScript, native integrations and real-time communication.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- GitHub: https://github.com/pp1137
+- LinkedIn: https://linkedin.com/in/prashant-p-a84100106
 
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
