@@ -1,6 +1,6 @@
 # React Native Authentication Demo
 
-> **Recruiter portfolio website:** [View Prashant's portfolio](https://pp1137.github.io/Practical/) — enable GitHub Pages using the instructions below if the site is not yet live.
+> **Recruiter portfolio website:** [View Prashant's portfolio](https://pp1137.github.io/Portfolio/) — The project repository must be named `Portfolio` and GitHub Pages must be enabled with the GitHub Actions source.
 
 
 A React Native demonstration app for exploring common mobile authentication flows across Android and iOS. The current implementation includes email/phone OTP screens, Google Sign-In integration, authenticated navigation, and a simple local mock authentication service.
